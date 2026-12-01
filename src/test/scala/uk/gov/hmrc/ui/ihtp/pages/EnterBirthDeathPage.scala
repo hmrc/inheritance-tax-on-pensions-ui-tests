@@ -20,7 +20,10 @@ object EnterBirthDeathPage extends BasePage {
   override val pageUrl: String   = s"$baseUrl/enter-birth-death-date"
   override val pageTitle: String =
     "Enter the date of birth and date of death of the deceased - Report inheritance tax on a pension - GOV.UK"
-  val pageHeading: String        = "Enter the date of birth and date of death of A A"
+  val pageHeading: String        = "Enter the date of birth and date of death of DeceasedFirstName DeceasedSurnameName"
+
+  def verifyPageHeading(): Boolean =
+    getPageSource.contains(pageHeading)
 
   def enterBirthDate(day: String, month: String, year: String): Unit = {
     checkURL()
