@@ -564,9 +564,12 @@ class PSAIHTPReportSubmission extends BaseSpec {
       WhoRepresentsEstatePage.clickRadioButton("a prospective personal representative (PPR)")
 
       Then(
-        "User is navigated to the Is the personal representative (PR) an individual or a member of an organisation? Page selects Individual for PR Type "
+        "User is navigated to the Is the prospective personal representative (PPR) an individual or a member of an organisation? Page"
       )
-      PRTypePage.verifyPageDetails() shouldBe true
+      PRTypePage.verifyPageDetails()       shouldBe true
+      PRTypePage.verifyPageHeadingForPPR() shouldBe true
+
+      And("User selects Individual for PPR Type and continues to next Page")
       PRTypePage.clickRadioButton("Individual")
 
       Then("User is navigated to the Individual PR Name Page")
@@ -1195,11 +1198,12 @@ class PSAIHTPReportSubmission extends BaseSpec {
       WhoRepresentsEstatePage.clickRadioButton("a prospective personal representative (PPR)")
 
       Then(
-        "User is navigated to the Is the personal representative (PR) an individual or a member of an organisation? Page"
+        "User is navigated to the User is navigated to the Is the prospective personal representative (PPR) an individual or a member of an organisation? Page"
       )
-      PRTypePage.verifyPageDetails() shouldBe true
+      PRTypePage.verifyPageDetails()       shouldBe true
+      PRTypePage.verifyPageHeadingForPPR() shouldBe true
 
-      And("User selects Organisation for PR Type and continues to next Page")
+      And("User selects Organisation for PPR Type and continues to next Page")
       PRTypePage.clickRadioButton("Organisation")
 
       Then("User is navigated to the Enter the name of the organisation Page")
@@ -1209,10 +1213,10 @@ class PSAIHTPReportSubmission extends BaseSpec {
       And("User is able to enter Organisation name and continues to next Page")
       NameOfTheOrganisationPage.enterOrganisationName("Test & Orgs Ltd.")
 
-      Then("User is navigated to the Enter Name of the PR Organisation name Page")
+      Then("User is navigated to the Enter Name of the PPR Organisation name Page")
       OrganisationRepresentativeNamePage.verifyPageDetails() shouldBe true
 
-      And("User should able to enter PR details and continues to next Page")
+      And("User should able to enter PPR details and continues to next Page")
       OrganisationRepresentativeNamePage.enterOrgRepresentativeDetails(
         "Mr",
         "PRFirstName",

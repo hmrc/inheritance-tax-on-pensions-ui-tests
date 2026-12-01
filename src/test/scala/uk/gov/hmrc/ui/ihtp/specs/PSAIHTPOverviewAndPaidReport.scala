@@ -171,13 +171,14 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
       And("User is able to enter Details of the Deceased and continues to next Page")
       DeceasedNamePage.enterDeceasedDetails(
         "Dr",
-        "UniqueDeceasedFirstName",
+        "DeceasedFirstName",
         "UniqueDeceasedMiddleName",
-        "UniqueDeceasedSurnameName"
+        "DeceasedSurnameName"
       )
 
       Then("User is navigated to the National Insurance Number Page")
       NationalInsuranceNumberPage.verifyPageDetails() shouldBe true
+      NationalInsuranceNumberPage.verifyPageHeading() shouldBe true
 
       And("User selects No for Does DeceasedFirstName DeceasedSurnameName have a National Insurance number?")
       NationalInsuranceNumberPage.clickRadioButton("No")
@@ -189,6 +190,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
 
       Then("User is navigated to the Enter the birth and death dates of the user Page")
       EnterBirthDeathPage.verifyPageDetails() shouldBe true
+      EnterBirthDeathPage.verifyPageHeading() shouldBe true
 
       And("User enters Date of Birth and Date of Death then continues to the next page")
       EnterBirthDeathPage.enterBirthDate("01", "01", "1990")
@@ -197,7 +199,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
       When(
         "User is Navigated to Who represents estate Page, select a prospective Personal Representative(PPR) and Continue to next Page"
       )
-      WhoRepresentsEstatePage.clickRadioButton("a prospective personal representative (PPR)")
+      WhoRepresentsEstatePage.clickRadioButton("a personal representative (PR)")
 
       Then(
         "User is navigated to the Is the personal representative (PR) an individual or a member of an organisation? Page"
@@ -240,7 +242,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
       ReviewAndConfirmPage.navigateTo(OverviewPage.pageUrl)
       OverviewPage.verifyPageDetails() shouldBe true
       OverviewPage.verifyPageHeading() shouldBe true
-      OverviewPage.clickLinkByIdAndTextForUniqueDeceasedName()
+      OverviewPage.clickLinkByIdAndTextForDeceasedFirstName()
 
       Then("User is navigated to the Continue Check report details Page")
       ContinueAddingDetailsPage.verifyPageDetails() shouldBe true

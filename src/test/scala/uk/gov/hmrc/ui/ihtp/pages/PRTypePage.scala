@@ -22,10 +22,15 @@ object PRTypePage extends BasePage {
   override val pageUrl: String   = s"$baseUrl/pr-individual-or-organisation"
   override val pageTitle: String =
     "Is the personal representative (PR) an individual or a member of an organisation? - Report Inheritance Tax on a pension - GOV.UK"
-  val pageHeading: String        = "Is the personal representative (PR) an individual or a member of an organisation?"
+  val pageHeadingForPR: String   = "Is the personal representative (PR) an individual or a member of an organisation?"
+  val pageHeadingForPPR: String  =
+    "Is the prospective personal representative (PPR) an individual or a member of an organisation?"
 
-  def verifyPageHeading(): Boolean =
-    getPageSource.contains(pageHeading)
+  def verifyPageHeadingForPR(): Boolean =
+    getPageSource.contains(pageHeadingForPR)
+
+  def verifyPageHeadingForPPR(): Boolean =
+    getPageSource.contains(pageHeadingForPPR)
 
   def clickRadioButton(text: String): Unit =
     text match {
