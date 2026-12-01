@@ -22,9 +22,9 @@ object PRTypePage extends BasePage {
   override val pageUrl: String   = s"$baseUrl/pr-individual-or-organisation"
   override val pageTitle: String =
     "Is the personal representative (PR) an individual or a member of an organisation? - Report Inheritance Tax on a pension - GOV.UK"
-  val pageHeadingForPR: String   = "Is the personal representative (PR) an individual or a member of an organisation?"
+  val pageHeadingForPR: String   = "Is the PR an individual or a member of an organisation?"
   val pageHeadingForPPR: String  =
-    "Is the prospective personal representative (PPR) an individual or a member of an organisation?"
+    "Is the PPR an individual or a member of an organisation?"
 
   def verifyPageHeadingForPR(): Boolean =
     getPageSource.contains(pageHeadingForPR)
