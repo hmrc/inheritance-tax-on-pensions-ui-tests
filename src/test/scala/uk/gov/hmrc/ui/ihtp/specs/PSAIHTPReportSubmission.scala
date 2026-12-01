@@ -564,7 +564,7 @@ class PSAIHTPReportSubmission extends BaseSpec {
       WhoRepresentsEstatePage.clickRadioButton("a prospective personal representative (PPR)")
 
       Then(
-        "User is navigated to the Is the prospective personal representative (PPR) an individual or a member of an organisation? Page"
+        "User is navigated to the Is the PPR an individual or a member of an organisation? Page"
       )
       PRTypePage.verifyPageDetails()       shouldBe true
       PRTypePage.verifyPageHeadingForPPR() shouldBe true
@@ -1198,7 +1198,7 @@ class PSAIHTPReportSubmission extends BaseSpec {
       WhoRepresentsEstatePage.clickRadioButton("a prospective personal representative (PPR)")
 
       Then(
-        "User is navigated to the User is navigated to the Is the prospective personal representative (PPR) an individual or a member of an organisation? Page"
+        "User is navigated to the Is the PPR an individual or a member of an organisation? Page"
       )
       PRTypePage.verifyPageDetails()       shouldBe true
       PRTypePage.verifyPageHeadingForPPR() shouldBe true
