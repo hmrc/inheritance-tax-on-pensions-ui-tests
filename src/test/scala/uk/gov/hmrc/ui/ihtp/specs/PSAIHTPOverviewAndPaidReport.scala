@@ -115,7 +115,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
         "User is navigated back to the Check Report Details Page and verifies if the changed details for Country of PR and Address of PR are correct"
       )
       ViewChangeSubmittedReportPage.verifyCountryOfSpain("Spain")
-      ViewChangeSubmittedReportPage.verifyAddressOfPr(
+      ViewChangeSubmittedReportPage.verifyAddressOfPpr(
         "SOME HIGH STREET ABROAD 1\nSOME HIGH STREET ABROAD 2\nSOME HIGH STREET ABROAD 3\nTown\nTE5710"
       )
 

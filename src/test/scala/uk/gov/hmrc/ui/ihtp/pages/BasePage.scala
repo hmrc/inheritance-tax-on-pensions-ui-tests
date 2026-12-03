@@ -38,6 +38,7 @@ trait BasePage extends Matchers with PageObject {
   val countryOfPRValueSpain: By         =
     By.xpath("//dd[@class='govuk-summary-list__value' and normalize-space(text())='Spain']")
   val addressOfPr: By                   = By.xpath("//dt[normalize-space(text())='Address of PR']/following-sibling::dd")
+  val addressOfPpr: By                  = By.xpath("//dt[normalize-space(text())='Address of PPR']/following-sibling::dd")
   val addressOfOrganisation: By         =
     By.xpath("//dt[normalize-space(text())='Address of organisation']/following-sibling::dd")
 
@@ -112,6 +113,11 @@ trait BasePage extends Matchers with PageObject {
 
   def verifyAddressOfPr(expectedAddressOfPr: String): Unit = {
     val actualAddressOfPr = getText(addressOfPr)
+    actualAddressOfPr shouldBe expectedAddressOfPr
+  }
+
+  def verifyAddressOfPpr(expectedAddressOfPr: String): Unit = {
+    val actualAddressOfPr = getText(addressOfPpr)
     actualAddressOfPr shouldBe expectedAddressOfPr
   }
 
