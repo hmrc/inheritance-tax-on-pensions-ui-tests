@@ -25,6 +25,8 @@ object OverviewPage extends BasePage {
   val pageHeading: String                                            = "Report Inheritance Tax on a pension"
   val deceasedNameLinkForUniqueDeceasedName: By                      =
     By.xpath("//a[@id='deceased-name-None' and contains(., 'UniqueDeceasedFirstName UniqueDeceasedSurnameName')]")
+  val deceasedNameDrViewOrChangePaymentReferenceLink: By             =
+    By.xpath("//a[@id='payment-reference-Some(119000004320)' and contains(., 'A123456/25A629671')]")
   val deceasedNameDrViewOrChangeLink: By                             =
     By.xpath("//a[@id='deceased-name-Some(119000004320)' and contains(., 'View Change')]")
   val deceasedPaymentReferenceForDrViewOrChange: String              = "A123456/25A629671"
@@ -49,6 +51,9 @@ object OverviewPage extends BasePage {
 
   def clickLinkByIdAndTextForDeceasedFirstName(): Unit =
     click(deceasedNameDeceasedFirstNameLink)
+
+  def clickLinkByIdAndTextForDrViewOrChangePaymentReference(): Unit =
+    click(deceasedNameDrViewOrChangePaymentReferenceLink)
 
   def searchForReportByPaymentReferenceForActiveReport(): Unit = {
     click(searchBar)

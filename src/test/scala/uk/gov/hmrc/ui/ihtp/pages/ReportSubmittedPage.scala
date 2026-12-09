@@ -16,12 +16,20 @@
 
 package uk.gov.hmrc.ui.ihtp.pages
 
+import org.openqa.selenium.By
+
 object ReportSubmittedPage extends BasePage {
-  override val pageUrl: String   = s"$baseUrl/ihtp-report-submitted"
-  override val pageTitle: String = "Report submitted - Report inheritance tax on a pension - GOV.UK"
-  val pageHeading: String        = "Report submitted"
+  override val pageUrl: String                                       = s"$baseUrl/ihtp-report-submitted"
+  override val pageUrlForSubmittedReportsViaPaymentReference: String =
+    s"$baseUrl/ihtp-report-submitted/view/119000004320"
+  override val pageTitle: String                                     = "Report submitted - Report inheritance tax on a pension - GOV.UK"
+  val pageHeading: String                                            = "Report submitted"
+  val overviewPageLink: By                                           = By.id("progress-link")
 
   def verifyPageHeading(): Boolean =
     getPageSource.contains(pageHeading)
+
+  def clickOnOverviewPageLink(): Unit =
+    click(overviewPageLink)
 
 }

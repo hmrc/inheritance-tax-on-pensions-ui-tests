@@ -76,7 +76,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
     }
 
     Scenario(
-      "3. PSA User Can go to the View a submitted Reports page from the Overview Page and make change to one of the fields"
+      "3. PSA User Can go to the View a submitted Reports page from the Overview Page and make change to one of the fields then afterwards access submitted report using the payment reference link"
     ) {
 
       Given("the user is logged in as an organisation user")
@@ -133,6 +133,16 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
       ReportSubmittedPage.verifyPageDetails() shouldBe true
       ReportSubmittedPage.verifyPageHeading() shouldBe true
 
+      Then("User can click on the overview page link to be redirected to the overview Page")
+      ReportSubmittedPage.clickOnOverviewPageLink()
+      OverviewPage.verifyPageDetails() shouldBe true
+      OverviewPage.verifyPageHeading() shouldBe true
+
+      Then("User clicks on the Dr View Or Change payment reference link and navigates to the Report Submitted Page")
+      OverviewPage.clickLinkByIdAndTextForDrViewOrChangePaymentReference()
+      ReportSubmittedPage.verifyPageDetailsForSubmittedReportsViaPaymentReference() shouldBe true
+      ReportSubmittedPage.verifyPageHeading()                                       shouldBe true
+
       And("the GOV.UK footer links should be present")
       ReportSubmittedPage.verifyFooterLinksArePresent() shouldBe true
 
@@ -142,7 +152,7 @@ class PSAIHTPOverviewAndPaidReport extends BaseSpec {
     }
 
     Scenario(
-      "4. PSA User successfully resumes a report after leaving it at Review And Confirm Page"
+      "5. PSA User successfully resumes a report after leaving it at Review And Confirm Page"
     ) {
 
       Given("the user is logged in as an organisation user")

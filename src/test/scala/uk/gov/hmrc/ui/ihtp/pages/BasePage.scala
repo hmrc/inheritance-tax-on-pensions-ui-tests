@@ -29,20 +29,21 @@ import scala.util.Try
 
 trait BasePage extends Matchers with PageObject {
 
-  val pageUrl: String                   = ""
-  val pageTitle: String                 = ""
-  val newUrl: String                    = ""
-  val baseUrl: String                   = TestConfiguration.url("inheritance-tax-on-pensions")
-  val countryOfPRValueUnitedKingdom: By =
+  val pageUrl: String                                       = ""
+  val pageTitle: String                                     = ""
+  val newUrl: String                                        = ""
+  val pageUrlForSubmittedReportsViaPaymentReference: String = ""
+  val baseUrl: String                                       = TestConfiguration.url("inheritance-tax-on-pensions")
+  val countryOfPRValueUnitedKingdom: By                     =
     By.xpath("//dd[@class='govuk-summary-list__value' and normalize-space(text())='United Kingdom']")
-  val countryOfPRValueSpain: By         =
+  val countryOfPRValueSpain: By                             =
     By.xpath("//dd[@class='govuk-summary-list__value' and normalize-space(text())='Spain']")
-  val addressOfPr: By                   = By.xpath("//dt[normalize-space(text())='Address of PR']/following-sibling::dd")
-  val addressOfPpr: By                  = By.xpath("//dt[normalize-space(text())='Address of PPR']/following-sibling::dd")
-  val addressOfOrganisation: By         =
+  val addressOfPr: By                                       = By.xpath("//dt[normalize-space(text())='Address of PR']/following-sibling::dd")
+  val addressOfPpr: By                                      = By.xpath("//dt[normalize-space(text())='Address of PPR']/following-sibling::dd")
+  val addressOfOrganisation: By                             =
     By.xpath("//dt[normalize-space(text())='Address of organisation']/following-sibling::dd")
 
-  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
+  protected def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(20))
     .pollingEvery(Duration.ofMillis(500))
 
@@ -53,6 +54,9 @@ trait BasePage extends Matchers with PageObject {
 
   def verifyPageDetails(): Boolean =
     fluentWait.until((driver: WebDriver) => getCurrentUrl == pageUrl)
+
+  def verifyPageDetailsForSubmittedReportsViaPaymentReference(): Boolean =
+    fluentWait.until((driver: WebDriver) => getCurrentUrl == pageUrlForSubmittedReportsViaPaymentReference)
 
   def navigateTo(url: String): Unit = {
     Driver.instance.get(url)
