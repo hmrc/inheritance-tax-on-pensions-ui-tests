@@ -1,0 +1,11 @@
+{
+  "add": [
+    {
+      "reason": "auth-login-stub - redirect error false alarm",
+      "contextId": 1,
+      "url": "http://localhost:9949/auth-login-stub/gg-sign-in",
+      "ruleId": 10028,
+      "urlIsRegex": "true"
+    }
+  ]
+}
