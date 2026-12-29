@@ -22,12 +22,12 @@ import uk.gov.hmrc.ui.ihtp.pages.SubmitPaymentNoticePage.{baseUrl, click, clickS
 object AreBeneficiariesKnownPage extends BasePage {
   override val pageUrl: String   = s"$baseUrl/are-beneficiaries-known"
   override val pageTitle: String =
-    "Are the beneficiaries known? - Report Inheritance Tax on a pension - GOV.UK"
+    "Does the payment notice contain beneficiary details? - Report Inheritance Tax on a pension - GOV.UK"
 
   def clickRadioButton(text: String): Unit =
     text match {
-      case "Yes" => click(By.id("value"))
-      case "No"  => click(By.id("value-no"))
+      case "Yes" => click(By.id("yes"))
+      case "No"  => click(By.id("no"))
     }
     clickSaveAndContinueButton()
 
